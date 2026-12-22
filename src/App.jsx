@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowLeftRight,
@@ -128,7 +128,7 @@ function Ticker() {
   );
 }
 
-function Hero({ onSurprise }) {
+function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="container hero__grid">
@@ -175,10 +175,6 @@ function Hero({ onSurprise }) {
               <dd>1 (so far)</dd>
             </div>
           </dl>
-          <button className="hero__mobile-shuffle" type="button" onClick={onSurprise}>
-            <Shuffle size={15} />
-            Surprise me
-          </button>
         </div>
 
         <div className="hero__art" aria-hidden="true">
@@ -207,6 +203,31 @@ function Hero({ onSurprise }) {
 }
 
 function Lineup({ selected, onSelect, onFaceoff }) {
+  const stripRef = useRef(null);
+  const activeCardRef = useRef(null);
+  const isFirstScroll = useRef(true);
+
+  useEffect(() => {
+    const strip = stripRef.current;
+    const card = activeCardRef.current;
+    if (!strip || !card) return;
+
+    const maxScroll = strip.scrollWidth - strip.clientWidth;
+    if (maxScroll <= 0) return;
+
+    const stripRect = strip.getBoundingClientRect();
+    const cardRect = card.getBoundingClientRect();
+    const centered =
+      strip.scrollLeft + (cardRect.left - stripRect.left) - (strip.clientWidth - cardRect.width) / 2;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    strip.scrollTo({
+      left: Math.max(0, Math.min(maxScroll, centered)),
+      behavior: isFirstScroll.current || reduceMotion ? 'auto' : 'smooth',
+    });
+    isFirstScroll.current = false;
+  }, [selected.id]);
+
   const featureChips = [
     selected.features.touchId
       ? 'Touch ID'
@@ -232,12 +253,17 @@ function Lineup({ selected, onSelect, onFaceoff }) {
           copy="Tap a specimen to inspect it. Every phone here moved the goalposts, broke the internet, or made your thumb feel something."
         />
 
-        <div className="lineup-strip" aria-label="Choose an iPhone to inspect">
+        <div
+          className="lineup-strip"
+          ref={stripRef}
+          aria-label="Choose an iPhone to inspect"
+        >
           {PHONES.map((phone) => {
             const active = phone.id === selected.id;
             return (
               <button
                 key={phone.id}
+                ref={active ? activeCardRef : null}
                 type="button"
                 className={`lineup-card ${active ? 'is-active' : ''}`.trim()}
                 style={{ '--card-accent': phone.accent, '--card-ink': phone.ink }}
@@ -826,7 +852,7 @@ export default function App() {
       </header>
 
       <main>
-        <Hero onSurprise={surpriseMe} />
+        <Hero />
         <Ticker />
         <Lineup selected={selected} onSelect={setSelectedId} onFaceoff={faceoffWith} />
         <Faceoff
