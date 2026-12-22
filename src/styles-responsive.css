@@ -38,7 +38,7 @@
   }
 
   .hero__tag--two {
-    right: -6px;
+    right: 58px;
     top: 42px;
   }
 }
@@ -94,7 +94,7 @@
   }
 
   .hero__tag--two {
-    right: 2px;
+    right: 58px;
     top: 46px;
   }
 
@@ -146,10 +146,6 @@
 @media (max-width: 780px) {
   .nav__links {
     display: none;
-  }
-
-  .hero__mobile-shuffle {
-    display: inline-flex;
   }
 
   .section {
@@ -304,7 +300,7 @@
 
   .hero__tag--two {
     top: 16px;
-    right: 2px;
+    right: 46px;
     padding: 6px 8px;
     box-shadow: 2px 2px 0 var(--ink);
     font-size: 0.56rem;
