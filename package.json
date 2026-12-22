@@ -2,7 +2,7 @@
   "name": "retina-rewind",
   "private": true,
   "version": "1.0.0",
-  "homepage": "https://retina-rewind-fucpw2.freebuff.site/",
+  "homepage": "https://retina-rewind.vercel.app/",
   "type": "module",
   "scripts": {
     "dev": "vite",
