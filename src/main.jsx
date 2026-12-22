@@ -9,7 +9,8 @@ import App from './App.jsx';
 import './styles.css';
 import './styles-lineup.css';
 import './styles-faceoff.css';
-import './styles-rest.css';
+import './styles-watchlist.css';
+import './styles-responsive.css';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
